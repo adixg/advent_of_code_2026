@@ -7,27 +7,32 @@
 
 int main() {
     std::ifstream file("input.txt");
-    std::string line;
-    std::unordered_map<std::string, int> counts;
+    std::unordered_map<int, int> counts;
 
-    while (std::getline(file, line))
+    int num;
+    while (file >> num)
     {
         //if(std::stoi(line) % 5 == 0){
         //    std::cout << line << "\n";
         //}
-        counts[line]++;
+        counts[num]++;
     }
 
 //    for (const auto& [key, value] : counts){
 //        std::cout << key<< ":"<< value<<"\n";
 //    }
-    std::vector<std::pair<std::string, int>> sorted(counts.begin(), counts.end());
+    std::vector<std::pair<int, int>> sorted(counts.begin(), counts.end());
     std::sort(sorted.begin(), sorted.end(),
               [](const auto& a, const auto& b) {
                   return a.second > b.second;
               });
 
-    for (int i = 0; i < std::min(3, (int)sorted.size()); i++){
+    for (int i = 0; i < 3; i++){
         std::cout << sorted[i].first <<" : "<< sorted[i].second << '\n';
     }
+
+    for (int i = int(sorted.size())-3; i < (int)sorted.size(); i++){
+        std::cout << sorted[i].first <<" : "<< sorted[i].second << '\n';
+    }
+
 }
